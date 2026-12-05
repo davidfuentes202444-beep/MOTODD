@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADMIN PRIVADO | MOTO REPUESTOS JESUSDD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #050505; color: #f5f5f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .btn-orange { background-color: #EA6A12; color: #050505; font-weight: 800; }
+    .btn-orange:hover { background-color: #ff7b1c; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- PANTALLA DE BLOQUEO PRIVADA -->
+  <div id="lockScreen" class="fixed inset-0 z-50 bg-[#050505] flex items-center justify-center p-4">
+    <div class="bg-[#111] border border-[#EA6A12]/60 rounded-2xl p-6 w-full max-w-sm text-center space-y-4">
+      <h1 class="text-xl font-black text-white">PANEL PRIVADO <span class="text-[#EA6A12]">JESUSDD</span></h1>
+      <p class="text-xs text-gray-400">Ingresa la clave de administración para gestionar inventario, precios en Bs y pedidos.</p>
+      <input id="adminPassInput" type="password" placeholder="Clave de acceso" class="w-full bg-[#080808] border border-gray-700 rounded-xl px-4 py-3 text-center text-white" />
+      <button onclick="unlockAdmin()" class="w-full btn-orange py-3 rounded-xl text-sm">ENTRAR AL PANEL</button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO DEL PANEL -->
+  <div id="adminPanel" class="hidden max-w-7xl mx-auto px-4 py-6 space-y-8">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[#EA6A12]/40 pb-4">
+      <div>
+        <h1 class="text-2xl font-black text-white">ADMINISTRACIÓN — <span class="text-[#EA6A12]">MOTO REPUESTOS JESUSDD</span></h1>
+        <p class="text-xs text-gray-400">WhatsApp receptor: +58 424-2480971 • Los cambios se publican al instante.</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="https://share.google/O6ysHdf6VRpxvrog2" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-gray-700 text-xs font-bold text-gray-300 hover:text-white">
+          📍 Ver Ubicación
+        </a>
+        <a href="index.html" target="_blank" class="px-4 py-2 rounded-lg border border-[#EA6A12] text-xs font-bold text-[#EA6A12] hover:bg-[#EA6A12]/10">
+          Ver Tienda Pública ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="showSection('secProducts')" class="px-4 py-2 rounded-lg bg-[#EA6A12] text-black text-xs font-black">1. Productos Triple AAA</button>
+      <button onclick="showSection('secOrders')" class="px-4 py-2 rounded-lg bg-[#161616] text-white border border-gray-800 text-xs font-black">2. Pedidos Recibidos (<span id="orderBadge">0</span>)</button>
+      <button onclick="showSection('secConfig')" class="px-4 py-2 rounded-lg bg-[#161616] text-white border border-gray-800 text-xs font-black">3. Tasa Bs, Delivery Caracas y WhatsApp</button>
+    </div>
+
+    <!-- SECCIÓN 1: AGREGAR Y ELIMINAR PRODUCTOS -->
+    <section id="secProducts" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <form onsubmit="addProduct(event)" class="bg-[#111] border border-[#EA6A12]/40 rounded-2xl p-5 space-y-3 h-fit">
+        <h2 class="text-base font-black text-[#EA6A12]">+ Agregar Nuevo Repuesto Triple AAA</h2>
+        <div>
+          <label class="text-xs text-gray-400">Nombre del Repuesto</label>
+          <input id="pName" type="text" required placeholder="Ej. Kit de Arrastre Reforzado 428H" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-gray-400">Precio USD ($)</label>
+            <input id="pPrice" type="number" step="0.01" required placeholder="18.50" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">Stock Disponible</label>
+            <input id="pStock" type="number" required value="10" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Categoría</label>
+          <select id="pCat" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="Motor">Motor y Cilindros</option>
+            <option value="Transmisión">Transmisión y Arrastre</option>
+            <option value="Frenos">Frenos</option>
+            <option value="Eléctrico">Sistema Eléctrico</option>
+            <option value="Suspensión">Suspensión y Ruedas</option>
+            <option value="Lubricantes">Aceites y Filtros</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Motos Compatibles (separadas por coma)</label>
+          <input id="pModels" type="text" required placeholder="Horse 150, Arsen II, Bera SBR, Owen" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Imagen (Subir foto o pegar link)</label>
+          <input id="pFile" type="file" accept="image/*" class="w-full mt-1 text-xs text-gray-400" />
+          <input id="pImageUrl" type="url" placeholder="O pega enlace directo https://..." class="w-full mt-2 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+        <button type="submit" id="btnSaveProd" class="w-full btn-orange py-3 rounded-xl text-sm">Guardar y Publicar Producto</button>
+      </form>
+
+      <div class="lg:col-span-2 bg-[#111] border border-gray-800 rounded-2xl p-5">
+        <h2 class="text-base font-black text-white mb-4">Inventario Publicado en la Tienda</h2>
+        <div id="adminProductsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PEDIDOS DE CLIENTES -->
+    <section id="secOrders" class="hidden bg-[#111] border border-gray-800 rounded-2xl p-5">
+      <h2 class="text-base font-black text-white mb-4">Órdenes de Clientes en Tiempo Real</h2>
+      <div id="adminOrdersList" class="space-y-4"></div>
+    </section>
+
+    <!-- SECCIÓN 3: TASA BS, ZONAS CARACAS Y WHATSAPP -->
+    <section id="secConfig" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-[#111] border border-[#EA6A12]/40 rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-black text-[#EA6A12]">Tasa Bolívares, Ubicación y WhatsApp</h2>
+        <div>
+          <label class="text-xs text-gray-400">Tasa Base Bs por 1 USD</label>
+          <input id="cfgRate" type="number" step="0.01" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Rango / Ajuste extra en Bs (%)</label>
+          <input id="cfgMargin" type="number" step="0.1" placeholder="Ej. 5 para sumar 5% en Bs" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">WhatsApp de la Tienda (con 58, sin +)</label>
+          <input id="cfgWhatsapp" type="text" placeholder="584242480971" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Enlace de Ubicación de la Tienda</label>
+          <input id="cfgLocationUrl" type="url" placeholder="https://share.google/O6ysHdf6VRpxvrog2" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+        <button onclick="saveStoreConfig()" class="w-full btn-orange py-3 rounded-xl text-sm">Guardar Configuración</button>
+      </div>
+
+      <div class="bg-[#111] border border-[#EA6A12]/40 rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-black text-[#EA6A12]">Tarifas Delivery por Zonas de Caracas ($)</h2>
+        <div id="zonesEditor" class="space-y-2 max-h-80 overflow-y-auto"></div>
+        <div class="flex gap-2 pt-2 border-t border-gray-800">
+          <input id="newZoneName" type="text" placeholder="Nueva zona (ej. La Urbina)" class="flex-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white" />
+          <input id="newZonePrice" type="number" step="0.5" placeholder="$" class="w-20 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white" />
+          <button onclick="addZone()" class="btn-orange px-3 py-2 rounded-lg text-xs">+ Zona</button>
+        </div>
+        <button onclick="saveStoreConfig()" class="w-full btn-orange py-2.5 rounded-xl text-xs">Actualizar Zonas en la Web</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, updateDoc, doc, setDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let storeConfig = {
+      rateBs: 52.00,
+      bsMarginPercent: 0,
+      whatsappPhone: "584242480971",
+      storeLocationUrl: "https://share.google/O6ysHdf6VRpxvrog2",
+      zones: [
+        { name: "Retiro en Tienda (Ver ubicación)", price: 0 },
+        { name: "El Valle / Coche / Los Jardines", price: 2 },
+        { name: "Santa Mónica / Los Chaguaramos / Bello Monte", price: 3 },
+        { name: "Plaza Venezuela / Sabana Grande / El Paraíso", price: 4 },
+        { name: "Chacao / Altamira / Las Mercedes", price: 5 },
+        { name: "Catia / La Candelaria / Centro", price: 4 },
+        { name: "Petare / La California / El Marqués", price: 6 },
+        { name: "El Hatillo / La Trinidad / Baruta", price: 7 }
+      ]
+    };
+
+    window.unlockAdmin = function() {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === "JESUSDD" || val === "1234") {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+      } else {
+        alert("Clave incorrecta.");
+      }
+    };
+
+    window.showSection = function(id) {
+      ['secProducts', 'secOrders', 'secConfig'].forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    };
+
+    onSnapshot(doc(db, "config", "store"), (snap) => {
+      if (snap.exists()) storeConfig = { ...storeConfig, ...snap.data() };
+      document.getElementById('cfgRate').value = storeConfig.rateBs;
+      document.getElementById('cfgMargin').value = storeConfig.bsMarginPercent || 0;
+      document.getElementById('cfgWhatsapp').value = storeConfig.whatsappPhone || "584242480971";
+      document.getElementById('cfgLocationUrl').value = storeConfig.storeLocationUrl || "https://share.google/O6ysHdf6VRpxvrog2";
+      renderZonesEditor();
+    });
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      const list = document.getElementById('adminProductsList');
+      if (snap.empty) {
+        list.innerHTML = `<p class="text-xs text-gray-500">Aún no has subido productos. Usa el formulario de la izquierda.</p>`;
+        return;
+      }
+      list.innerHTML = snap.docs.map(d => {
+        const p = d.data();
+        return `
+          <div class="flex items-center justify-between gap-3 bg-[#0a0a0a] border border-gray-800 p-3 rounded-xl">
+            <div class="flex items-center gap-3">
+              <img src="${p.image || 'https://placehold.co/80x80/111/EA6A12?text=AAA'}" class="w-12 h-12 rounded-lg object-cover" />
+              <div>
+                <p class="text-sm font-bold text-white">${p.name} <span class="text-[10px] text-[#EA6A12]">(Triple AAA)</span></p>
+                <p class="text-xs text-gray-400">$${Number(p.price).toFixed(2)} • Stock: ${p.stock} • Motos: ${(p.models || []).join(', ')}</p>
+              </div>
+            </div>
+            <button onclick="deleteProduct('${d.id}')" class="px-3 py-1.5 rounded-lg bg-red-950 text-red-400 border border-red-800 text-xs font-bold hover:bg-red-900">
+              Eliminar
+            </button>
+          </div>
+        `;
+      }).join('');
+    });
+
+    onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+      document.getElementById('orderBadge').textContent = snap.size;
+      const list = document.getElementById('adminOrdersList');
+      if (snap.empty) {
+        list.innerHTML = `<p class="text-xs text-gray-500">No hay órdenes registradas todavía.</p>`;
+        return;
+      }
+      list.innerHTML = snap.docs.map(d => {
+        const o = d.data();
+        return `
+          <div class="bg-[#0a0a0a] border border-[#EA6A12]/35 rounded-xl p-4 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <span class="text-sm font-black text-white">${o.customerName} (${o.customerPhone}) — Moto: ${o.customerMoto}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded bg-[#EA6A12]/20 text-[#EA6A12]">${o.status}</span>
+            </div>
+            <p class="text-xs text-gray-300"><strong>Zona:</strong> ${o.zone} | <strong>Dirección:</strong> ${o.address}</p>
+            <p class="text-xs text-gray-400"><strong>Productos:</strong> ${(o.items || []).map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-800">
+              <span class="text-sm font-black text-[#EA6A12]">Total: $${Number(o.totalUsd).toFixed(2)} (Bs. ${o.totalBs}) — ${o.paymentMethod}</span>
+              <div class="flex gap-2">
+                <button onclick="updateOrderStatus('${d.id}', 'En Camino')" class="px-3 py-1 rounded bg-blue-900/60 text-blue-300 text-xs font-bold">Despachar</button>
+                <button onclick="updateOrderStatus('${d.id}', 'Entregado')" class="px-3 py-1 rounded bg-green-900/60 text-green-300 text-xs font-bold">Entregado</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    });
+
+    function fileToCompressedDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 600;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.addProduct = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveProd');
+      btn.disabled = true;
+      btn.textContent = "Subiendo...";
+
+      let image = document.getElementById('pImageUrl').value.trim();
+      const file = document.getElementById('pFile').files[0];
+      if (file) {
+        image = await fileToCompressedDataURL(file);
+      }
+
+      const models = document.getElementById('pModels').value.split(',').map(m => m.trim()).filter(Boolean);
+
+      await addDoc(collection(db, "products"), {
+        name: document.getElementById('pName').value.trim(),
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        category: document.getElementById('pCat').value,
+        models,
+        image
+      });
+
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = "Guardar y Publicar Producto";
+    };
+
+    window.deleteProduct = async function(id) {
+      if (confirm("¿Seguro que deseas eliminar este repuesto del catálogo?")) {
+        await deleteDoc(doc(db, "products", id));
+      }
+    };
+
+    window.updateOrderStatus = async function(id, status) {
+      await updateDoc(doc(db, "orders", id), { status });
+    };
+
+    function renderZonesEditor() {
+      const box = document.getElementById('zonesEditor');
+      box.innerHTML = storeConfig.zones.map((z, i) => `
+        <div class="flex items-center gap-2">
+          <input type="text" value="${z.name}" onchange="storeConfig.zones[${i}].name = this.value" class="flex-1 bg-[#080808] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-white" />
+          <input type="number" step="0.5" value="${z.price}" onchange="storeConfig.zones[${i}].price = Number(this.value)" class="w-20 bg-[#080808] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-white" />
+          <button onclick="removeZone(${i})" class="text-red-400 text-xs font-bold px-2">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.addZone = function() {
+      const name = document.getElementById('newZoneName').value.trim();
+      const price = Number(document.getElementById('newZonePrice').value || 0);
+      if (!name) return;
+      storeConfig.zones.push({ name, price });
+      document.getElementById('newZoneName').value = '';
+      document.getElementById('newZonePrice').value = '';
+      renderZonesEditor();
+    };
+
+    window.removeZone = function(idx) {
+      storeConfig.zones.splice(idx, 1);
+      renderZonesEditor();
+    };
+
+    window.saveStoreConfig = async function() {
+      storeConfig.rateBs = Number(document.getElementById('cfgRate').value || 52);
+      storeConfig.bsMarginPercent = Number(document.getElementById('cfgMargin').value || 0);
+      storeConfig.whatsappPhone = document.getElementById('cfgWhatsapp').value.trim() || "584242480971";
+      storeConfig.storeLocationUrl = document.getElementById('cfgLocationUrl').value.trim() || "https://share.google/O6ysHdf6VRpxvrog2";
+      await setDoc(doc(db, "config", "store"), storeConfig);
+      alert("Configuración actualizada en tiempo real para todos los clientes.");
+    };
+  </script>
+</body>
+</html>
