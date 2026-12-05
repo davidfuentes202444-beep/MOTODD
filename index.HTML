@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTO REPUESTOS JESUSDD | Repuestos Triple AAA en Caracas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-card: #111111;
+      --accent: #EA6A12;
+      --accent-hover: #ff7b1c;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f5f5f5;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .brand-card { background-color: var(--bg-card); border: 1px solid rgba(234, 106, 18, 0.28); }
+    .brand-card:hover { border-color: var(--accent); box-shadow: 0 0 22px rgba(234, 106, 18, 0.16); }
+    .btn-orange { background-color: var(--accent); color: #050505; font-weight: 800; transition: all .2s; }
+    .btn-orange:hover { background-color: var(--accent-hover); transform: translateY(-1px); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #EA6A12; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER LIMPIO PARA CLIENTES -->
+  <header class="sticky top-0 z-40 bg-[#050505]/95 backdrop-blur border-b border-[#EA6A12]/40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Escudo Logo MOTO REPUESTOS JESUSDD -->
+        <svg viewBox="0 0 260 210" class="w-16 h-14 shrink-0" xmlns="http://www.w3.org/2000/svg">
+          <path d="M130 10 L215 45 L200 155 L130 198 L60 155 L45 45 Z" fill="#050505" stroke="#EA6A12" stroke-width="6"/>
+          <path d="M130 22 L203 52 L190 148 L130 185 L70 148 L57 52 Z" fill="none" stroke="#EA6A12" stroke-width="2.5"/>
+          <text x="130" y="68" text-anchor="middle" fill="#EA6A12" font-family="Impact, Arial Black, sans-serif" font-size="30" letter-spacing="2">MOTO</text>
+          <rect x="12" y="76" width="236" height="48" rx="4" fill="#050505" stroke="#EA6A12" stroke-width="5"/>
+          <text x="130" y="111" text-anchor="middle" fill="#EA6A12" font-family="Impact, Arial Black, sans-serif" font-size="31" letter-spacing="1.5">REPUESTOS</text>
+          <text x="130" y="155" text-anchor="middle" fill="#EA6A12" font-family="Impact, Arial Black, sans-serif" font-size="25" letter-spacing="1">JESUSDD</text>
+        </svg>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-wider text-white">MOTO REPUESTOS <span class="text-[#EA6A12]">JESUSDD</span></h1>
+          <p class="text-xs text-gray-400">Exclusivo Calidad <span class="text-[#EA6A12] font-bold">TRIPLE AAA</span> • Caracas, Venezuela</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://share.google/O6ysHdf6VRpxvrog2" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#EA6A12]/15 border border-[#EA6A12]/50 text-[#EA6A12] text-xs font-bold hover:bg-[#EA6A12]/25 transition">
+          📍 Ubicación Tienda
+        </a>
+
+        <div class="hidden md:flex flex-col text-right mr-1">
+          <span class="text-[11px] text-gray-400">Tasa Ref. Actual</span>
+          <span id="headerRate" class="text-xs font-bold text-[#EA6A12]">Cargando...</span>
+        </div>
+
+        <button id="btnUserNav" onclick="openAuthModal()" class="px-3 py-2 rounded-lg border border-[#EA6A12]/50 text-xs sm:text-sm font-semibold text-white hover:bg-[#EA6A12]/15 transition">
+          Ingresar / Registro
+        </button>
+
+        <button onclick="toggleCart()" class="relative btn-orange px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+          <span>🛒 Carrito</span>
+          <span id="cartCount" class="bg-black text-[#EA6A12] px-2 py-0.5 rounded-full text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER HERO + BUSCADOR -->
+  <section class="bg-gradient-to-b from-[#140a03] to-[#050505] border-b border-[#EA6A12]/20 py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EA6A12]/15 border border-[#EA6A12]/40 text-[#EA6A12] text-xs font-bold uppercase tracking-wider mb-2">
+            Garantía Total • Repuestos Triple AAA
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">Encuentra el repuesto exacto para tu moto</h2>
+          <p class="text-sm text-gray-400 mt-1">
+            Verifica disponibilidad inmediata, compatibilidad por modelo y delivery en Caracas.
+            <a href="https://share.google/O6ysHdf6VRpxvrog2" target="_blank" rel="noopener" class="text-[#EA6A12] underline font-semibold ml-1">Ver ubicación en Google</a>
+          </p>
+        </div>
+        <div id="userWelcomeBox" class="hidden bg-[#111] border border-[#EA6A12]/40 rounded-xl p-3 text-xs">
+          <p class="text-gray-400">Cliente verificado:</p>
+          <p id="welcomeName" class="font-bold text-white text-sm"></p>
+          <p id="welcomeMoto" class="text-[#EA6A12]"></p>
+        </div>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="searchInput" oninput="renderProducts()" type="text" placeholder="🔍 Buscar repuesto (ej. Kit arrastre, pastillas, bujía...)" class="w-full bg-[#111] border border-[#EA6A12]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#EA6A12]" />
+        <select id="motoFilter" onchange="renderProducts()" class="w-full bg-[#111] border border-[#EA6A12]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#EA6A12]">
+          <option value="">🏍️ Todas las motos compatibles</option>
+        </select>
+        <select id="categoryFilter" onchange="renderProducts()" class="w-full bg-[#111] border border-[#EA6A12]/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#EA6A12]">
+          <option value="">📦 Todas las categorías</option>
+          <option value="Motor">Motor y Cilindros</option>
+          <option value="Transmisión">Transmisión y Arrastre</option>
+          <option value="Frenos">Frenos</option>
+          <option value="Eléctrico">Sistema Eléctrico</option>
+          <option value="Suspensión">Suspensión y Ruedas</option>
+          <option value="Lubricantes">Aceites y Filtros</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    <div id="syncStatus" class="text-xs text-gray-400 mb-4 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#EA6A12] animate-pulse"></span> Conectando inventario en tiempo real...
+    </div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- DRAWER CARRITO + DELIVERY CARACAS -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0d0d0d] border-l border-[#EA6A12]/50 flex flex-col">
+      <div class="p-4 border-b border-[#EA6A12]/30 flex items-center justify-between">
+        <h3 class="text-lg font-black text-white">Tu Pedido <span class="text-[#EA6A12]">Triple AAA</span></h3>
+        <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-xl font-bold">✕</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-4 border-t border-[#EA6A12]/30 bg-[#080808] space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Zona de Delivery en Caracas:</label>
+          <select id="deliveryZoneSelect" onchange="updateCartUI()" class="w-full bg-[#141414] border border-[#EA6A12]/40 rounded-lg px-3 py-2 text-xs text-white"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Dirección exacta / Punto de referencia:</label>
+          <input id="deliveryAddress" type="text" placeholder="Ej. Av. Intercomunal El Valle, frente a..." class="w-full bg-[#141414] border border-[#EA6A12]/40 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Método de Pago:</label>
+          <select id="paymentMethod" class="w-full bg-[#141414] border border-[#EA6A12]/40 rounded-lg px-3 py-2 text-xs text-white">
+            <option value="Pago Móvil (Bs)">Pago Móvil (Bolívares)</option>
+            <option value="Efectivo Divisas ($)">Efectivo Divisas ($)</option>
+            <option value="Zelle">Zelle</option>
+            <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
+          </select>
+        </div>
+
+        <div class="bg-[#121212] p-3 rounded-lg border border-[#EA6A12]/25 text-xs space-y-1">
+          <div class="flex justify-between text-gray-400"><span>Subtotal Repuestos:</span><span id="subtotalUsd">$0.00</span></div>
+          <div class="flex justify-between text-gray-400"><span>Delivery Caracas:</span><span id="deliveryUsd">$0.00</span></div>
+          <div class="flex justify-between text-base font-black text-white pt-1 border-t border-gray-800">
+            <span>TOTAL USD:</span><span id="totalUsd" class="text-[#EA6A12]">$0.00</span>
+          </div>
+          <div class="flex justify-between text-xs font-bold text-gray-300">
+            <span>Estimado en Bolívares:</span><span id="totalBs">Bs. 0,00</span>
+          </div>
+        </div>
+
+        <button onclick="submitOrder()" class="w-full btn-orange py-3 rounded-xl text-sm uppercase tracking-wide">
+          Confirmar Pedido y Enviar a WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRO / INICIO DE SESIÓN -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85">
+    <div class="bg-[#111] border border-[#EA6A12]/60 rounded-2xl w-full max-w-md p-6 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold">✕</button>
+      <div class="flex gap-2 mb-5 border-b border-gray-800 pb-3">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-black bg-[#EA6A12] text-black">INICIAR SESIÓN</button>
+        <button id="tabRegBtn" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-black bg-[#1c1c1c] text-gray-300">REGISTRARME</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
+        <div>
+          <label class="text-xs text-gray-400">Correo electrónico</label>
+          <input id="loginEmail" type="email" required class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Contraseña</label>
+          <input id="loginPass" type="password" required class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full btn-orange py-2.5 rounded-lg text-sm">Entrar a mi cuenta</button>
+      </form>
+
+      <!-- REGISTRO -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+        <div>
+          <label class="text-xs text-gray-400">Nombre y Apellido</label>
+          <input id="regName" type="text" required class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-gray-400">Correo (Gmail)</label>
+            <input id="regEmail" type="email" required class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">WhatsApp (0424...)</label>
+            <input id="regPhone" type="tel" required placeholder="04242480971" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Modelo de tu Moto</label>
+          <input id="regMoto" type="text" required placeholder="Ej. Empire Horse 150 / Bera SBR / KLR 650" class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Contraseña</label>
+          <input id="regPass" type="password" required class="w-full mt-1 bg-[#080808] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full btn-orange py-2.5 rounded-lg text-sm">Crear Cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#080808] border-t border-[#EA6A12]/30 py-6 px-4 text-center text-xs text-gray-500 space-y-1.5">
+    <p class="text-gray-300 font-bold">MOTO REPUESTOS JESUSDD — Caracas, Venezuela (+58 424-2480971)</p>
+    <p>Todos nuestros repuestos cuentan con certificación de calidad <span class="text-[#EA6A12] font-semibold">TRIPLE AAA</span>.</p>
+    <p>
+      <a href="https://share.google/O6ysHdf6VRpxvrog2" target="_blank" rel="noopener" class="text-[#EA6A12] font-bold hover:underline">
+        📍 Ver ubicación exacta de la tienda
+      </a>
+    </p>
+  </footer>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, addDoc, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem('jesusdd_cart') || '[]');
+    let currentUser = JSON.parse(localStorage.getItem('jesusdd_user') || 'null');
+    let storeConfig = {
+      rateBs: 52.00,
+      bsMarginPercent: 0,
+      whatsappPhone: "584242480971",
+      storeLocationUrl: "https://share.google/O6ysHdf6VRpxvrog2",
+      zones: [
+        { name: "Retiro en Tienda (Ver ubicación)", price: 0 },
+        { name: "El Valle / Coche / Los Jardines", price: 2 },
+        { name: "Santa Mónica / Los Chaguaramos / Bello Monte", price: 3 },
+        { name: "Plaza Venezuela / Sabana Grande / El Paraíso", price: 4 },
+        { name: "Chacao / Altamira / Las Mercedes", price: 5 },
+        { name: "Catia / La Candelaria / Centro", price: 4 },
+        { name: "Petare / La California / El Marqués", price: 6 },
+        { name: "El Hatillo / La Trinidad / Baruta", price: 7 }
+      ]
+    };
+
+    onSnapshot(doc(db, "config", "store"), (snap) => {
+      if (snap.exists()) {
+        storeConfig = { ...storeConfig, ...snap.data() };
+      }
+      updateRatesAndZonesUI();
+      renderProducts();
+      updateCartUI();
+    });
+
+    onSnapshot(collection(db, "products"), (snapshot) => {
+      products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('syncStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500"></span> Inventario sincronizado (${products.length} repuestos Triple AAA disponibles)`;
+      populateMotoFilter();
+      renderProducts();
+    });
+
+    function calcBs(usd) {
+      const effectiveRate = storeConfig.rateBs * (1 + (Number(storeConfig.bsMarginPercent || 0) / 100));
+      return (usd * effectiveRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateRatesAndZonesUI() {
+      const effectiveRate = storeConfig.rateBs * (1 + (Number(storeConfig.bsMarginPercent || 0) / 100));
+      document.getElementById('headerRate').textContent = `Bs. ${effectiveRate.toFixed(2)} / $`;
+      const zoneSel = document.getElementById('deliveryZoneSelect');
+      const prev = zoneSel.value;
+      zoneSel.innerHTML = storeConfig.zones.map((z, idx) => `<option value="${idx}">${z.name} (+$${Number(z.price).toFixed(2)})</option>`).join('');
+      if (prev && storeConfig.zones[prev]) zoneSel.value = prev;
+    }
+
+    function populateMotoFilter() {
+      const motoSet = new Set();
+      products.forEach(p => {
+        (p.models || []).forEach(m => motoSet.add(m.trim()));
+      });
+      const sel = document.getElementById('motoFilter');
+      const current = sel.value;
+      sel.innerHTML = `<option value="">🏍️ Todas las motos compatibles</option>` +
+        Array.from(motoSet).sort().map(m => `<option value="${m}">${m}</option>`).join('');
+      sel.value = current;
+    }
+
+    window.renderProducts = function() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const moto = document.getElementById('motoFilter').value;
+      const cat = document.getElementById('categoryFilter').value;
+
+      const filtered = products.filter(p => {
+        const matchText = p.name.toLowerCase().includes(q) || (p.models || []).some(m => m.toLowerCase().includes(q));
+        const matchMoto = !moto || (p.models || []).includes(moto);
+        const matchCat = !cat || p.category === cat;
+        return matchText && matchMoto && matchCat;
+      });
+
+      const grid = document.getElementById('productsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">No se encontraron repuestos con ese filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inStock = Number(p.stock) > 0;
+        const img = p.image || 'https://placehold.co/400x300/111111/EA6A12?text=REPUESTO+TRIPLE+AAA';
+        return `
+          <div class="brand-card rounded-2xl overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-48 bg-[#080808] overflow-hidden">
+                <img src="${img}" alt="${p.name}" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 bg-black/85 border border-[#EA6A12] text-[#EA6A12] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">
+                  Calidad Triple AAA
+                </span>
+                <span class="absolute top-2 right-2 ${inStock ? 'bg-green-950/90 text-green-400 border-green-600' : 'bg-red-950/90 text-red-400 border-red-600'} border text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  ${inStock ? `Stock: ${p.stock}` : 'Agotado'}
+                </span>
+              </div>
+              <div class="p-4">
+                <span class="text-[11px] text-[#EA6A12] font-semibold uppercase">${p.category || 'Repuesto'}</span>
+                <h3 class="text-base font-extrabold text-white mt-0.5 leading-snug">${p.name}</h3>
+                <div class="mt-2 flex flex-wrap gap-1">
+                  ${(p.models || []).map(m => `<span class="text-[10px] bg-[#1b1b1b] text-gray-300 px-2 py-0.5 rounded border border-gray-800">${m}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="p-4 pt-0">
+              <div class="flex items-baseline justify-between mb-3 border-t border-gray-800/80 pt-3">
+                <div>
+                  <span class="text-xl font-black text-white">$${Number(p.price).toFixed(2)}</span>
+                  <span class="block text-xs text-gray-400">Bs. ${calcBs(Number(p.price))}</span>
+                </div>
+                <button ${!inStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="btn-orange disabled:opacity-40 px-4 py-2 rounded-xl text-xs">
+                  + Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.addToCart = function(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        if (existing.qty < prod.stock) existing.qty++;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.changeQty = function(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    };
+
+    function saveCart() {
+      localStorage.setItem('jesusdd_cart', JSON.stringify(cart));
+    }
+
+    window.updateCartUI = function() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+
+      const list = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center text-gray-500 text-sm py-10">Tu carrito está vacío.</p>`;
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div class="bg-[#141414] border border-gray-800 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${item.name}</p>
+              <p class="text-xs text-[#EA6A12] font-bold">$${(item.price * item.qty).toFixed(2)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded bg-gray-800 text-white font-bold">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded bg-[#EA6A12] text-black font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const sub = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const zIdx = Number(document.getElementById('deliveryZoneSelect').value || 0);
+      const del = storeConfig.zones[zIdx] ? Number(storeConfig.zones[zIdx].price) : 0;
+      const tot = sub + del;
+
+      document.getElementById('subtotalUsd').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('deliveryUsd').textContent = `$${del.toFixed(2)}`;
+      document.getElementById('totalUsd').textContent = `$${tot.toFixed(2)}`;
+      document.getElementById('totalBs').textContent = `Bs. ${calcBs(tot)}`;
+    };
+
+    window.toggleCart = function() {
+      document.getElementById('cartDrawer').classList.toggle('hidden');
+    };
+
+    window.submitOrder = async function() {
+      if (cart.length === 0) return alert("Agrega al menos un repuesto al carrito.");
+      if (!currentUser) {
+        alert("Inicia sesión o regístrate rápidamente para procesar tu pedido.");
+        toggleCart();
+        openAuthModal();
+        return;
+      }
+      const address = document.getElementById('deliveryAddress').value.trim();
+      if (!address) return alert("Por favor indica tu dirección o punto de referencia en Caracas.");
+
+      const zIdx = Number(document.getElementById('deliveryZoneSelect').value || 0);
+      const zoneObj = storeConfig.zones[zIdx] || { name: "Caracas", price: 0 };
+      const payMethod = document.getElementById('paymentMethod').value;
+      const sub = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const totalUsd = sub + Number(zoneObj.price);
+      const totalBs = calcBs(totalUsd);
+
+      const orderData = {
+        customerName: currentUser.name,
+        customerEmail: currentUser.email,
+        customerPhone: currentUser.phone,
+        customerMoto: currentUser.moto,
+        items: cart,
+        zone: zoneObj.name,
+        deliveryFee: Number(zoneObj.price),
+        address,
+        paymentMethod: payMethod,
+        totalUsd,
+        totalBs,
+        status: "Pendiente",
+        createdAt: serverTimestamp()
+      };
+
+      await addDoc(collection(db, "orders"), orderData);
+
+      const itemsText = cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join('%0A');
+      const phoneClean = (storeConfig.whatsappPhone || "584242480971").replace(/\D/g, '');
+      const msg = `*NUEVO PEDIDO - MOTO REPUESTOS JESUSDD*%0A` +
+        `*Cliente:* ${currentUser.name} (${currentUser.phone})%0A` +
+        `*Moto:* ${currentUser.moto}%0A%0A` +
+        `*Repuestos Triple AAA:*%0A${itemsText}%0A%0A` +
+        `*Zona Caracas:* ${zoneObj.name} ($${Number(zoneObj.price).toFixed(2)})%0A` +
+        `*Dirección:* ${address}%0A` +
+        `*Método de Pago:* ${payMethod}%0A` +
+        `*TOTAL A PAGAR:* $${totalUsd.toFixed(2)} / Bs. ${totalBs}%0A` +
+        `*Ubicación Tienda:* ${storeConfig.storeLocationUrl}%0A%0A` +
+        `_Envío este mensaje para confirmar mi pedido y coordinar el pago._`;
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      toggleCart();
+
+      window.open(`https://wa.me/${phoneClean}?text=${msg}`, '_blank');
+    };
+
+    window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
+    window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+    window.switchAuthTab = (tab) => {
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('tabLoginBtn').className = tab === 'login' ? 'flex-1 py-2 rounded-lg text-xs font-black bg-[#EA6A12] text-black' : 'flex-1 py-2 rounded-lg text-xs font-black bg-[#1c1c1c] text-gray-300';
+      document.getElementById('tabRegBtn').className = tab === 'register' ? 'flex-1 py-2 rounded-lg text-xs font-black bg-[#EA6A12] text-black' : 'flex-1 py-2 rounded-lg text-xs font-black bg-[#1c1c1c] text-gray-300';
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const userObj = {
+        name: document.getElementById('regName').value.trim(),
+        email,
+        phone: document.getElementById('regPhone').value.trim(),
+        moto: document.getElementById('regMoto').value.trim(),
+        pass: document.getElementById('regPass').value
+      };
+      await setDoc(doc(db, "users", email), userObj);
+      currentUser = userObj;
+      localStorage.setItem('jesusdd_user', JSON.stringify(currentUser));
+      refreshUserUI();
+      closeAuthModal();
+    };
+
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const snap = await getDoc(doc(db, "users", email));
+      if (!snap.exists() || snap.data().pass !== pass) {
+        return alert("Correo o contraseña incorrectos.");
+      }
+      currentUser = snap.data();
+      localStorage.setItem('jesusdd_user', JSON.stringify(currentUser));
+      refreshUserUI();
+      closeAuthModal();
+    };
+
+    function refreshUserUI() {
+      if (currentUser) {
+        document.getElementById('btnUserNav').textContent = `👤 ${currentUser.name.split(' ')[0]}`;
+        document.getElementById('userWelcomeBox').classList.remove('hidden');
+        document.getElementById('welcomeName').textContent = `${currentUser.name} • ${currentUser.phone}`;
+        document.getElementById('welcomeMoto').textContent = `Moto: ${currentUser.moto}`;
+      }
+    }
+
+    refreshUserUI();
+    updateRatesAndZonesUI();
+    updateCartUI();
+  </script>
+</body>
+</html>
